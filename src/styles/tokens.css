@@ -1,0 +1,52 @@
+:root {
+  /* MECHNIDO brand palette, sampled from the official logo artwork */
+  --midnight-black: #070908;
+  --deep-graphite: #1d1d1d;
+  --warm-ivory: #f2f0e8;
+  --brand-red: #ed1c24;
+  --brand-red-bright: #ff5c4e;
+  --brand-red-deep: #a30f0b;
+
+  --ink: var(--midnight-black);
+  --ink-2: #0d0d0d;
+  --ink-3: #141414;
+  --ink-4: var(--deep-graphite);
+  --paper: var(--warm-ivory);
+  --paper-2: #eae7dc;
+  --paper-3: #dedacb;
+  --muted: #a6a6a6;
+  --muted-2: #858585;
+  --muted-dark: #5e5e5e;
+  --line: rgba(255, 255, 255, 0.15);
+  --line-strong: rgba(255, 255, 255, 0.3);
+  --line-dark: rgba(7, 9, 8, 0.14);
+  --line-dark-strong: rgba(7, 9, 8, 0.28);
+
+  /* Semantic states */
+  --red: var(--brand-red);
+  --red-deep: var(--brand-red-deep);
+
+  /* Accents: brand red on dark surfaces, deep brand red on light surfaces */
+  --volt: var(--brand-red-bright);
+  --volt-deep: var(--brand-red-deep);
+
+  --font-display: "Times New Roman", Times, serif;
+  --font-sans: "Times New Roman", Times, serif;
+  --font-serif: "Times New Roman", Times, serif;
+  --font-mono: "Times New Roman", Times, serif;
+  --container: min(1440px, calc(100vw - 96px));
+  --container-wide: min(1680px, calc(100vw - 64px));
+  --header-height: 88px;
+  --radius: 2px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --container: calc(100vw - 40px);
+    --container-wide: calc(100vw - 32px);
+    --header-height: 72px;
+  }
+}

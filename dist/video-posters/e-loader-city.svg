@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">E-Loader — City Current film study</title>
+  <desc id="desc">An original concept poster of an electric cargo vehicle moving through an abstract Coimbatore street at dawn.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10201d"/>
+      <stop offset="0.45" stop-color="#3c4f3e"/>
+      <stop offset="0.72" stop-color="#b46d3f"/>
+      <stop offset="1" stop-color="#20130e"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd2a1" stop-opacity="0.95"/>
+      <stop offset="0.3" stop-color="#ff9b4f" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232b26"/>
+      <stop offset="1" stop-color="#080b09"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8ff45" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#d8ff45" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#d8ff45" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1ba99f"/>
+      <stop offset="1" stop-color="#07514d"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1120" cy="540" r="260" fill="url(#sun)" filter="url(#blur)"/>
+  <circle cx="1120" cy="540" r="70" fill="#ffd2a1" opacity="0.5"/>
+
+  <path d="M0 610L170 540 300 575 450 500 620 550 790 490 950 545 1110 480 1280 550 1450 500 1600 545V760H0Z" fill="#18201b" opacity="0.85"/>
+
+  <g fill="#0c1210" stroke="#d9fff4" stroke-opacity="0.08">
+    <path d="M80 590h190v210H80z"/>
+    <path d="M300 540h150v260H300z"/>
+    <path d="M1220 560h150v240h-150z"/>
+    <path d="M1390 520h130v280h-130z"/>
+  </g>
+  <g fill="#ffb46b" opacity="0.45">
+    <rect x="110" y="630" width="18" height="9"/>
+    <rect x="145" y="630" width="18" height="9"/>
+    <rect x="330" y="590" width="22" height="9"/>
+    <rect x="365" y="590" width="22" height="9"/>
+    <rect x="1250" y="610" width="20" height="9"/>
+    <rect x="1285" y="610" width="20" height="9"/>
+    <rect x="1420" y="570" width="18" height="9"/>
+  </g>
+
+  <path d="M0 760h1600v240H0Z" fill="url(#road)"/>
+  <path d="M0 850L1600 790V900L0 960Z" fill="#101511" opacity="0.9"/>
+  <path d="M260 1000L690 760M1340 1000L910 760" stroke="#f2f0e8" stroke-opacity="0.16" stroke-width="3"/>
+  <path d="M770 1000V780M830 1000V780" stroke="#d8ff45" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="30 26"/>
+
+  <g transform="translate(700 620)">
+    <ellipse cx="190" cy="200" rx="250" ry="20" fill="#000" opacity="0.55" filter="url(#blur)"/>
+    <path d="M0 120h250V30H0Z" fill="url(#body)" stroke="#8ff7ea" stroke-opacity="0.2"/>
+    <path d="M250 120V42c0-24 14-38 38-44l34-9h82c25 0 40 15 46 38l11 47c3 15 4 24 4 36v10H250Z" fill="url(#body)" stroke="#8ff7ea" stroke-opacity="0.2"/>
+    <path d="M296 96l26-40c5-8 13-12 23-12h54c15 0 26 9 29 23l9 29H296Z" fill="#0b1d19" stroke="#b9fff2" stroke-opacity="0.24"/>
+    <path d="M250 120h215" stroke="#d8ff45" stroke-width="3"/>
+    <rect x="456" y="72" width="12" height="6" rx="2" fill="#d8ff45"/>
+    <g fill="#050807" stroke="#2e3935" stroke-width="4">
+      <circle cx="120" cy="134" r="33"/>
+      <circle cx="386" cy="134" r="33"/>
+    </g>
+    <g fill="#d8ff45">
+      <circle cx="120" cy="134" r="5"/>
+      <circle cx="386" cy="134" r="5"/>
+    </g>
+  </g>
+
+  <path d="M420 805C650 800 900 815 1180 795" stroke="url(#trail)" stroke-width="3" fill="none"/>
+  <path d="M430 820C680 815 930 830 1200 810" stroke="url(#trail)" stroke-width="1.5" fill="none" opacity="0.6"/>
+
+  <g fill="none" stroke="#f2f0e8" stroke-opacity="0.28">
+    <path d="M100 100h54M100 100v54M1500 100h-54M1500 100v54M100 900h54M100 900v-54M1500 900h-54M1500 900v-54"/>
+  </g>
+
+  <g fill="#f2f0e8" font-family="IBM Plex Mono, monospace">
+    <text x="180" y="150" font-size="12" letter-spacing="5">MECHNIDO FILM STUDY / 02</text>
+    <text x="1420" y="150" font-size="12" letter-spacing="5" text-anchor="end">IN PRODUCTION</text>
+    <text x="180" y="850" font-size="11" letter-spacing="4" fill-opacity="0.58">E-LOADER / CITY CURRENT</text>
+    <text x="1420" y="850" font-size="11" letter-spacing="4" text-anchor="end" fill-opacity="0.4">DAWN / COIMBATORE / CONCEPT</text>
+  </g>
+
+  <rect width="1600" height="1000" filter="url(#noise)" opacity="0.75"/>
+</svg>

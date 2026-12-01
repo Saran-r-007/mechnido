@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">E-Loader — First Light film study</title>
+  <desc id="desc">An original cinematic concept poster of the MECHNIDO E-Loader in a dark studio.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="72%">
+      <stop offset="0" stop-color="#12211d"/>
+      <stop offset="0.55" stop-color="#080d0b"/>
+      <stop offset="1" stop-color="#040605"/>
+    </radialGradient>
+    <radialGradient id="pool" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d8ff45" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#d8ff45" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1ba99f"/>
+      <stop offset="0.55" stop-color="#0d7f7a"/>
+      <stop offset="1" stop-color="#073b38"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9fff2" stop-opacity="0.62"/>
+      <stop offset="0.6" stop-color="#1c3f39" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#06100d"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f0e8" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#f2f0e8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2420"/>
+      <stop offset="1" stop-color="#050706"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <path d="M0 740h1600v260H0Z" fill="url(#floor)"/>
+  <ellipse cx="800" cy="780" rx="500" ry="110" fill="url(#pool)" filter="url(#blur)"/>
+  <path d="M730 0L980 740H480Z" fill="url(#beam)" opacity="0.32" filter="url(#soft)"/>
+
+  <g stroke="#d9fff4" stroke-opacity="0.12">
+    <path d="M80 120H1520M80 740H1520"/>
+    <path d="M80 120V880M1520 120V880"/>
+  </g>
+
+  <g transform="translate(310 440)">
+    <ellipse cx="500" cy="380" rx="480" ry="28" fill="#000" opacity="0.6" filter="url(#soft)"/>
+    <g>
+      <path d="M40 210h470V70H40Z" fill="url(#body)" stroke="#8ff7ea" stroke-opacity="0.24"/>
+      <path d="M40 210h470V70H40Z" fill="none" stroke="#d8ff45" stroke-width="4"/>
+      <path d="M510 210V80c0-46 28-76 76-88l64-16h154c48 0 78 30 88 76l20 90c6 28 8 46 8 68v38H510Z" fill="url(#body)" stroke="#8ff7ea" stroke-opacity="0.26"/>
+      <path d="M596 160l48-72c9-14 24-22 42-22h104c28 0 48 18 54 44l16 50H596Z" fill="url(#glass)" stroke="#b9fff2" stroke-opacity="0.35"/>
+      <path d="M782 66v94" stroke="#b9fff2" stroke-opacity="0.28" stroke-width="2"/>
+      <path d="M510 210h408" stroke="#d8ff45" stroke-width="5"/>
+      <path d="M40 210h470" stroke="#d8ff45" stroke-width="4"/>
+      <path d="M544 246h32v-40h-32z" fill="#06100d" opacity="0.7"/>
+      <path d="M928 174h30c8 0 12 4 12 12v20c0 8-4 12-12 12h-30z" fill="#06100d" stroke="#8ff7ea" stroke-opacity="0.25"/>
+      <rect x="940" y="184" width="16" height="10" rx="3" fill="#d8ff45"/>
+      <g fill="#050807" stroke="#2e3935" stroke-width="7">
+        <circle cx="230" cy="250" r="62"/>
+        <circle cx="820" cy="250" r="62"/>
+      </g>
+      <g fill="none" stroke="#8b9994" stroke-width="2">
+        <circle cx="230" cy="250" r="38"/>
+        <circle cx="820" cy="250" r="38"/>
+      </g>
+      <g fill="#d8ff45">
+        <circle cx="230" cy="250" r="9"/>
+        <circle cx="820" cy="250" r="9"/>
+      </g>
+      <path d="M40 210h910" stroke="#d8ff45" stroke-width="2" opacity="0.55"/>
+    </g>
+    <ellipse cx="500" cy="390" rx="500" ry="30" fill="#000" opacity="0.55" filter="url(#soft)"/>
+  </g>
+
+  <g fill="none" stroke="#f2f0e8" stroke-opacity="0.35">
+    <path d="M100 100h54M100 100v54M1500 100h-54M1500 100v54M100 900h54M100 900v-54M1500 900h-54M1500 900v-54"/>
+  </g>
+
+  <g fill="#f2f0e8" font-family="IBM Plex Mono, monospace">
+    <text x="180" y="150" font-size="12" letter-spacing="5">MECHNIDO FILM STUDY / 01</text>
+    <text x="1420" y="150" font-size="12" letter-spacing="5" text-anchor="end">IN PRODUCTION</text>
+    <text x="180" y="850" font-size="11" letter-spacing="4" fill-opacity="0.45">E-LOADER / FIRST LIGHT</text>
+    <text x="1420" y="850" font-size="11" letter-spacing="4" text-anchor="end" fill-opacity="0.45">CONCEPT POSTER / NOT A FILM STILL</text>
+  </g>
+
+  <rect width="1600" height="1000" filter="url(#noise)" opacity="0.75"/>
+</svg>

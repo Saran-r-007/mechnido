@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">E-Loader — Close Study film study</title>
+  <desc id="desc">An original macro concept poster of a wheel, body arc and yellow accent line.</desc>
+  <defs>
+    <radialGradient id="bg" cx="60%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#17241f"/>
+      <stop offset="0.6" stop-color="#090d0b"/>
+      <stop offset="1" stop-color="#040605"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#20bdb2" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#20bdb2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1bb3a8"/>
+      <stop offset="0.4" stop-color="#0d7f7a"/>
+      <stop offset="0.7" stop-color="#064a46"/>
+      <stop offset="1" stop-color="#0a211e"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8e4df"/>
+      <stop offset="0.25" stop-color="#596762"/>
+      <stop offset="0.5" stop-color="#e5efeb"/>
+      <stop offset="0.75" stop-color="#36413d"/>
+      <stop offset="1" stop-color="#97a49f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8ff45" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#d8ff45"/>
+      <stop offset="0.7" stop-color="#f2d43d"/>
+      <stop offset="1" stop-color="#f2d43d" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.065"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <ellipse cx="920" cy="500" rx="520" ry="440" fill="url(#glow)" filter="url(#blur)"/>
+
+  <g transform="translate(1050 500)">
+    <circle r="430" fill="#050807" stroke="#1c2421" stroke-width="60"/>
+    <circle r="350" fill="none" stroke="url(#rim)" stroke-width="24"/>
+    <circle r="280" fill="#080c0a" stroke="#3c4944" stroke-width="4"/>
+    <g stroke="url(#rim)" stroke-width="16">
+      <path d="M0-330V-90M0 90v240M-330 0h240M90 0h240"/>
+      <path d="M-233-233l170 170M63 63l170 170M233-233 63-63M-63 63l-170 170"/>
+    </g>
+    <circle r="74" fill="url(#rim)"/>
+    <circle r="34" fill="#0b100e"/>
+    <circle r="12" fill="#d8ff45"/>
+    <path d="M-390 0a390 390 0 0 1 390-390" fill="none" stroke="#d8ff45" stroke-width="6" opacity="0.8"/>
+  </g>
+
+  <path d="M0 250C300 210 520 300 760 260S1120 140 1600 210V0H0Z" fill="url(#paint)"/>
+  <path d="M0 250C300 210 520 300 760 260S1120 140 1600 210" fill="none" stroke="url(#accent)" stroke-width="12"/>
+  <path d="M0 300C310 260 520 350 780 310S1140 190 1600 260" fill="none" stroke="#b9fff2" stroke-opacity="0.22" stroke-width="2"/>
+
+  <g stroke="#f2f0e8" stroke-opacity="0.18">
+    <path d="M80 820h1440M80 180h1440"/>
+    <path d="M80 180v640M1520 180v640"/>
+  </g>
+
+  <g fill="#f2f0e8" font-family="IBM Plex Mono, monospace">
+    <text x="80" y="120" font-size="12" letter-spacing="5">MECHNIDO FILM STUDY / 03</text>
+    <text x="1520" y="120" font-size="12" letter-spacing="5" text-anchor="end">IN PRODUCTION</text>
+    <text x="80" y="880" font-size="11" letter-spacing="4" fill-opacity="0.58">E-LOADER / CLOSE STUDY</text>
+    <text x="1520" y="880" font-size="11" letter-spacing="4" text-anchor="end" fill-opacity="0.4">MATERIAL / SURFACE / DETAIL</text>
+  </g>
+
+  <g fill="none" stroke="#f2f0e8" stroke-opacity="0.28">
+    <path d="M100 100h54M100 100v54M1500 100h-54M1500 100v54M100 900h54M100 900v-54M1500 900h-54M1500 900v-54"/>
+  </g>
+
+  <rect width="1600" height="1000" filter="url(#noise)" opacity="0.75"/>
+</svg>

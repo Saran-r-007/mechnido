@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Current, visualised</title>
+  <desc id="desc">An original abstract study of electric current, battery cells and amber signal lines.</desc>
+  <defs>
+    <radialGradient id="bg" cx="52%" cy="48%" r="75%">
+      <stop offset="0" stop-color="#17221b"/>
+      <stop offset="0.55" stop-color="#0a0f0c"/>
+      <stop offset="1" stop-color="#050706"/>
+    </radialGradient>
+    <radialGradient id="volt" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d8ff45" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#d8ff45" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8ff45" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#d8ff45" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#a9f3d8" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#d8ff45" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26332c"/>
+      <stop offset="0.5" stop-color="#111814"/>
+      <stop offset="1" stop-color="#070a08"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#d9fff4" stroke-opacity="0.055"/>
+    </pattern>
+    <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1100" fill="url(#bg)"/>
+  <rect width="1600" height="1100" fill="url(#grid)"/>
+  <ellipse cx="880" cy="560" rx="560" ry="380" fill="url(#volt)" filter="url(#blur)"/>
+
+  <g transform="translate(880 520)">
+    <g stroke="#d9fff4" stroke-opacity="0.13" fill="none">
+      <circle r="360"/>
+      <circle r="290" stroke-dasharray="2 10"/>
+      <path d="M-470 0H470M0-470V470"/>
+    </g>
+    <g>
+      <rect x="-250" y="-150" width="500" height="300" rx="18" fill="url(#cell)" stroke="#d9fff4" stroke-opacity="0.2" stroke-width="2"/>
+      <g fill="none" stroke="#d9fff4" stroke-opacity="0.2">
+        <rect x="-205" y="-105" width="120" height="210" rx="7"/>
+        <rect x="-65" y="-105" width="120" height="210" rx="7"/>
+        <rect x="75" y="-105" width="120" height="210" rx="7"/>
+      </g>
+      <g fill="#d8ff45">
+        <rect x="-190" y="32" width="90" height="5" rx="2" opacity="0.85"/>
+        <rect x="-50" y="-8" width="90" height="5" rx="2" opacity="0.55"/>
+        <rect x="90" y="-54" width="90" height="5" rx="2" opacity="0.95"/>
+      </g>
+      <path d="M-250 0h-90M250 0h90" stroke="#d8ff45" stroke-width="3"/>
+      <circle cx="-340" cy="0" r="8" fill="#d8ff45"/>
+      <circle cx="340" cy="0" r="8" fill="#d8ff45"/>
+      <text x="0" y="192" text-anchor="middle" fill="#f2f0e8" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="5" opacity="0.55">ENERGY MODULE / CONCEPT</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke="url(#wave)" stroke-width="2">
+    <path d="M0 260C180 260 200 180 340 180S520 320 680 320 840 150 1000 150 1180 300 1320 300 1460 210 1600 210"/>
+    <path d="M0 840C200 840 260 760 410 760S570 900 740 900 900 740 1060 740 1230 860 1380 860 1500 790 1600 790" opacity="0.55"/>
+  </g>
+  <g stroke="#d8ff45" stroke-opacity="0.4" stroke-width="1">
+    <path d="M80 1020h440M1080 1020h440"/>
+    <path d="M80 1000v40M520 1000v40M1080 1000v40M1520 1000v40"/>
+  </g>
+
+  <g fill="#f2f0e8" font-family="IBM Plex Mono, monospace">
+    <text x="80" y="110" font-size="12" letter-spacing="4">MECHNIDO / ENERGY STUDY</text>
+    <text x="1520" y="110" font-size="12" letter-spacing="4" text-anchor="end">02</text>
+    <text x="80" y="950" font-size="54" font-family="Bricolage Grotesque, Arial, sans-serif" letter-spacing="-2">CURRENT,</text>
+    <text x="80" y="1002" font-size="54" font-family="Bricolage Grotesque, Arial, sans-serif" letter-spacing="-2">VISUALISED.</text>
+    <text x="1520" y="950" font-size="11" letter-spacing="3" text-anchor="end" fill-opacity="0.55">CHARGE / RANGE / MOVEMENT</text>
+    <text x="1520" y="976" font-size="11" letter-spacing="3" text-anchor="end" fill-opacity="0.34">CONCEPT DIRECTION ONLY</text>
+  </g>
+
+  <rect width="1600" height="1100" filter="url(#noise)" opacity="0.7"/>
+</svg>

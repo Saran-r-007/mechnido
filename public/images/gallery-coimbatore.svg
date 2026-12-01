@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Coimbatore, connected</title>
+  <desc id="desc">An original abstract study of Coimbatore at dusk, with industrial rooftops, hills and map coordinates.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1513"/>
+      <stop offset="0.5" stop-color="#233a31"/>
+      <stop offset="0.74" stop-color="#7b4c32"/>
+      <stop offset="1" stop-color="#160f0c"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb46b" stop-opacity="0.9"/>
+      <stop offset="0.35" stop-color="#ff7a2f" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f0e8" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#f2f0e8" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#f2f0e8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="map" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#d9fff4" stroke-opacity="0.05"/>
+    </pattern>
+    <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1100" fill="url(#sky)"/>
+  <rect width="1600" height="1100" fill="url(#map)"/>
+  <circle cx="1130" cy="620" r="280" fill="url(#sun)" filter="url(#blur)"/>
+  <circle cx="1130" cy="620" r="78" fill="#ffb46b" opacity="0.55"/>
+
+  <path d="M0 690L160 630 290 660 430 585 580 640 730 570 880 620 1030 560 1190 630 1340 575 1490 640 1600 605V1100H0Z" fill="#111a16" opacity="0.85"/>
+  <path d="M0 790L210 740 390 770 560 710 760 760 940 700 1120 750 1320 700 1500 745 1600 720V1100H0Z" fill="#0b110e"/>
+
+  <g fill="#080d0b" stroke="#d9fff4" stroke-opacity="0.1">
+    <path d="M150 790h250v180H150z"/>
+    <path d="M440 740h190v230H440z"/>
+    <path d="M700 785h320v185H700z"/>
+    <path d="M1060 730h210v240h-210z"/>
+    <path d="M1320 770h180v200h-180z"/>
+  </g>
+
+  <g fill="#d8ff45" opacity="0.68">
+    <rect x="185" y="826" width="22" height="8"/>
+    <rect x="230" y="826" width="22" height="8"/>
+    <rect x="275" y="826" width="22" height="8"/>
+    <rect x="320" y="826" width="22" height="8"/>
+    <rect x="470" y="782" width="28" height="8"/>
+    <rect x="520" y="782" width="28" height="8"/>
+    <rect x="570" y="782" width="28" height="8"/>
+    <rect x="742" y="826" width="34" height="8"/>
+    <rect x="798" y="826" width="34" height="8"/>
+    <rect x="854" y="826" width="34" height="8"/>
+    <rect x="1098" y="778" width="28" height="8"/>
+    <rect x="1150" y="778" width="28" height="8"/>
+    <rect x="1202" y="778" width="28" height="8"/>
+  </g>
+
+  <g stroke="#ffb46b" stroke-opacity="0.55" stroke-width="2">
+    <path d="M150 970h1250"/>
+    <path d="M360 970v56M810 970v42M1270 970v64"/>
+  </g>
+
+  <g fill="none" stroke="#d9fff4" stroke-opacity="0.22">
+    <path d="M80 180H1520M80 950H1520"/>
+    <path d="M80 180V950M1520 180V950"/>
+  </g>
+
+  <g fill="#f2f0e8" font-family="IBM Plex Mono, monospace">
+    <text x="80" y="128" font-size="12" letter-spacing="4">MECHNIDO / PLACE STUDY</text>
+    <text x="1520" y="128" font-size="12" letter-spacing="4" text-anchor="end">03</text>
+    <text x="80" y="1000" font-size="54" font-family="Bricolage Grotesque, Arial, sans-serif" letter-spacing="-2">COIMBATORE,</text>
+    <text x="80" y="1052" font-size="54" font-family="Bricolage Grotesque, Arial, sans-serif" letter-spacing="-2">CONNECTED.</text>
+    <text x="1520" y="1000" font-size="11" letter-spacing="3" text-anchor="end" fill-opacity="0.62">11.0168° N / 76.9558° E</text>
+    <text x="1520" y="1026" font-size="11" letter-spacing="3" text-anchor="end" fill-opacity="0.38">AN IMAGINED CITY STUDY</text>
+  </g>
+
+  <g transform="translate(1480 540)" fill="none" stroke="#d8ff45" stroke-opacity="0.55">
+    <circle r="34"/>
+    <path d="M-48 0H48M0-48V48"/>
+    <circle r="4" fill="#d8ff45" stroke="none"/>
+  </g>
+
+  <rect width="1600" height="1100" filter="url(#noise)" opacity="0.7"/>
+</svg>
