@@ -8,6 +8,7 @@ import FloatingActions from "./components/FloatingActions";
 import ContactModal from "./components/ContactModal";
 import BookModal from "./components/BookModal";
 import LegalModal from "./components/LegalModal";
+import ErrorBoundary from "./components/ErrorBoundary";
 import { ModalProvider } from "./context/ModalContext";
 import { useSiteAnimations } from "./hooks/useSiteAnimations";
 import Home from "./pages/Home";
@@ -28,12 +29,14 @@ export default function App() {
       </a>
       <Header />
       <main id="main-content" className="site-main" key={location.pathname}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <ErrorBoundary>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </ErrorBoundary>
       </main>
       <Footer />
       <FloatingActions />

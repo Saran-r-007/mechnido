@@ -18,19 +18,40 @@ export default function ThreeVehicleCanvas({
   const mountRef = useRef(null);
   const reduced = usePrefersReducedMotion();
   const [isPaused, setIsPaused] = useState(false);
+  const [webglFailed, setWebglFailed] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
   const sceneRef = useRef(null);
   const rendererRef = useRef(null);
   const vehicleMeshRef = useRef(null);
   const platformGroupRef = useRef(null);
+  const pausedRef = useRef(false);
   const controlsRef = useRef({ isDragging: false, previousMousePosition: { x: 0, y: 0 }, rotationY: 0 });
 
   useEffect(() => {
-    if (reduced || !mountRef.current) return undefined;
+    pausedRef.current = isPaused;
+  }, [isPaused]);
+
+  useEffect(() => {
+    if (reduced || webglFailed || !mountRef.current) return undefined;
 
     const container = mountRef.current;
     const width = container.clientWidth || 600;
     const height = container.clientHeight || 500;
+
+    // WebGL can be missing or exhausted on mobile. Bail out before anything is
+    // built so the failure degrades to the static vehicle image instead of
+    // throwing out of the effect and unmounting the whole site.
+    try {
+      const probe = document.createElement("canvas");
+      const supported = probe.getContext("webgl2") || probe.getContext("webgl");
+      if (!supported) {
+        setWebglFailed(true);
+        return undefined;
+      }
+    } catch (error) {
+      setWebglFailed(true);
+      return undefined;
+    }
 
     // Scene
     const scene = new THREE.Scene();
@@ -44,7 +65,15 @@ export default function ThreeVehicleCanvas({
     camera.lookAt(0, 0.4, 0);
 
     // Renderer
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    } catch (error) {
+      console.error("MECHNIDO: WebGL unavailable, showing static vehicle image.", error);
+      sceneRef.current = null;
+      setWebglFailed(true);
+      return undefined;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
@@ -146,7 +175,7 @@ export default function ThreeVehicleCanvas({
       animationFrameId = requestAnimationFrame(animate);
       const delta = clock.getDelta();
 
-      if (!isPaused && !state.isDragging) {
+      if (!pausedRef.current && !state.isDragging) {
         state.rotationY += delta * 0.25; // slow continuous rotation
         platformGroup.rotation.y = state.rotationY;
       }
@@ -175,7 +204,7 @@ export default function ThreeVehicleCanvas({
       renderer.dispose();
       container.innerHTML = "";
     };
-  }, [src, mode, accentColor, reduced, isPaused]);
+  }, [src, mode, accentColor, reduced, webglFailed]);
 
   const handleRotate = (dir) => {
     if (controlsRef.current) {
@@ -198,8 +227,18 @@ export default function ThreeVehicleCanvas({
 
   return (
     <div className={`three-vehicle-canvas three-vehicle-canvas--${mode}`}>
-      <div ref={mountRef} className="three-vehicle-canvas__viewport" />
-      {controls && (
+      {webglFailed ? (
+        <div
+          className="three-vehicle-canvas__viewport three-vehicle-canvas__fallback"
+          role="img"
+          aria-label={alt || "MECHNIDO vehicle"}
+        >
+          <img src={asset(src)} alt={alt || "MECHNIDO vehicle"} />
+        </div>
+      ) : (
+        <div ref={mountRef} className="three-vehicle-canvas__viewport" />
+      )}
+      {controls && !webglFailed && (
         <div className="three-vehicle-canvas__hud">
           <div className="vehicle-stage__actions">
             <button type="button" className="viewer-button" onClick={() => handleRotate(-1)} aria-label="Rotate left">

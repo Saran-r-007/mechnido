@@ -965,6 +965,22 @@
   height: 100%;
 }
 
+/* Shown instead of the WebGL canvas when a WebGL context cannot be created */
+.three-vehicle-canvas__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0f1110;
+}
+
+.three-vehicle-canvas__fallback img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .three-vehicle-canvas__hud {
   position: absolute;
   top: 14px;
