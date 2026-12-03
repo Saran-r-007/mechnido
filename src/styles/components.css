@@ -569,6 +569,18 @@
   -webkit-user-drag: none;
 }
 
+.vehicle-stage__video {
+  display: block;
+  width: 100%;
+  max-width: 1060px;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 34px 44px rgba(0, 0, 0, 0.5));
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
 .vehicle-stage__floor {
   position: absolute;
   left: 50%;

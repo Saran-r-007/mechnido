@@ -23,6 +23,7 @@ export default function Product3D({ colour, colourId, onColourChange }) {
           <div className="product-3d__viewer" data-reveal>
             <VehicleStage
               src={colour.image}
+              video={colour.video}
               alt={`MECHNIDO E-Loader in ${colour.name}`}
               mode="stage"
               colourName={colour.name}

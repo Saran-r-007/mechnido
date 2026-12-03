@@ -61,6 +61,7 @@ export const colourOptions = [
     accent: "#f2d43d",
     glow: "#20bdb2",
     image: "images/vehicle/colour-teal.webp",
+    video: "videos/colour-teal.mp4",
     note: "Deep teal body with a high-visibility yellow accent.",
   },
   {
@@ -70,6 +71,7 @@ export const colourOptions = [
     accent: "#ff7a2f",
     glow: "#ff8c4a",
     image: "images/vehicle/colour-grey-orange.webp",
+    video: "videos/colour-grey-orange.mp4",
     note: "Industrial grey with a warm signal-orange accent.",
   },
   {
@@ -79,6 +81,7 @@ export const colourOptions = [
     accent: "#2e6bff",
     glow: "#5b8cff",
     image: "images/vehicle/colour-white-blue.webp",
+    video: "videos/colour-white-blue.mp4",
     note: "Clean white body with an electric blue accent.",
   },
   {
@@ -88,6 +91,7 @@ export const colourOptions = [
     accent: "#151716",
     glow: "#ff4b3e",
     image: "images/vehicle/colour-red-black.webp",
+    video: "videos/colour-red-black.mp4",
     note: "Confident red body with a blacked-out accent package.",
   },
   {
@@ -97,6 +101,7 @@ export const colourOptions = [
     accent: "#f2d43d",
     glow: "#d8ff45",
     image: "images/vehicle/colour-matte-black.webp",
+    video: "videos/colour-matte-black.mp4",
     note: "Matte black body with a sharp yellow highlight.",
   },
 ];

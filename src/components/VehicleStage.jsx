@@ -9,6 +9,7 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 export default function VehicleStage({
   src,
+  video,
   alt = "",
   colourName,
   colourDot,
@@ -22,12 +23,19 @@ export default function VehicleStage({
 }) {
   const root = useRef(null);
   const imgRef = useRef(null);
+  const videoRef = useRef(null);
   const floatRef = useRef(null);
   const tiltRef = useRef(null);
   const floatTween = useRef(null);
   const [paused, setPaused] = useState(false);
   const [useThree360, setUseThree360] = useState(() => mode === "studio" || (mode === "hero" && allowThree));
+  const [videoFailed, setVideoFailed] = useState(false);
   const reduced = usePrefersReducedMotion();
+  const useVideo = Boolean(video) && !videoFailed && !useThree360;
+
+  useLayoutEffect(() => {
+    setVideoFailed(false);
+  }, [video]);
 
   useLayoutEffect(() => {
     if (reduced || !floatRef.current || useThree360) return undefined;
@@ -48,14 +56,16 @@ export default function VehicleStage({
   }, [reduced, mode, useThree360]);
 
   useEffect(() => {
-    if (reduced || !imgRef.current || useThree360) return undefined;
+    if (reduced || useThree360) return undefined;
+    const node = useVideo ? videoRef.current : imgRef.current;
+    if (!node) return undefined;
     const tween = gsap.fromTo(
-      imgRef.current,
+      node,
       { autoAlpha: 0, scale: 1.045 },
       { autoAlpha: 1, scale: 1, duration: 0.7, ease: "power2.out", overwrite: "auto" }
     );
     return () => tween.kill();
-  }, [src, reduced, useThree360]);
+  }, [src, video, useVideo, reduced, useThree360]);
 
   useEffect(() => {
     if (reduced || !root.current || !tiltRef.current || useThree360) return undefined;
@@ -135,9 +145,12 @@ export default function VehicleStage({
   };
 
   const toggleMotion = () => {
-    if (!floatTween.current) return;
-    const next = !floatTween.current.paused();
-    floatTween.current.paused(next);
+    const next = !paused;
+    if (floatTween.current) floatTween.current.paused(next);
+    if (videoRef.current) {
+      if (next) videoRef.current.pause();
+      else videoRef.current.play().catch(() => {});
+    }
     setPaused(next);
   };
 
@@ -167,13 +180,30 @@ export default function VehicleStage({
       ) : (
         <div className="vehicle-stage__float" ref={floatRef}>
           <div className="vehicle-stage__tilt" ref={tiltRef}>
-            <img
-              ref={imgRef}
-              src={asset(src)}
-              alt={interactive ? "" : alt}
-              draggable={false}
-              data-parallax={mode === "studio" ? 8 : undefined}
-            />
+            {useVideo ? (
+              <video
+                key={video}
+                ref={videoRef}
+                className="vehicle-stage__video"
+                src={asset(video)}
+                poster={asset(src)}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                onError={() => setVideoFailed(true)}
+                aria-label={alt || undefined}
+              />
+            ) : (
+              <img
+                ref={imgRef}
+                src={asset(src)}
+                alt={interactive ? "" : alt}
+                draggable={false}
+                data-parallax={mode === "studio" ? 8 : undefined}
+              />
+            )}
           </div>
         </div>
       )}
@@ -240,7 +270,11 @@ export default function VehicleStage({
           ) : null}
 
           <p className="vehicle-stage__disclaimer">
-            {useThree360 ? "Three.js 360° Showroom Platform · Interactive 3D Orbit" : "Genuine E-Loader catalogue imagery · 360° tilt stage"}
+            {useThree360
+              ? "Three.js 360° Showroom Platform · Interactive 3D Orbit"
+              : useVideo
+                ? "Genuine E-Loader catalogue visual · Colour film loop"
+                : "Genuine E-Loader catalogue imagery · 360° tilt stage"}
           </p>
         </>
       ) : null}
