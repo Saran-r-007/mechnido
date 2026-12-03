@@ -54,6 +54,7 @@ export default function AboutServices() {
           {services.map((service) => {
             const content = (
               <>
+                <span className="about-services__badge">{service.title}</span>
                 <div className="about-services__media">
                   {service.logo ? (
                     <img
@@ -70,11 +71,9 @@ export default function AboutServices() {
                       loading="lazy"
                     />
                   )}
-                  <span className="about-services__index">{service.index}</span>
                 </div>
                 <div className="about-services__copy">
                   <span className="eyebrow">{service.eyebrow}</span>
-                  <h3>{service.title}</h3>
                   <p>{service.copy}</p>
                   <span className="about-services__cta">
                     {service.cta}

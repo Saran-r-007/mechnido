@@ -78,7 +78,7 @@ export default function Products() {
           { label: "MODEL", value: "E-LOADER" },
           { label: "TYPE", value: "Electric cargo platform" },
           { label: "COLOURS", value: "05 catalogue variants" },
-          { label: "STATUS", value: "Specification pending" },
+          { label: "STATUS", value: "Coming soon" },
         ]}
         variant="products"
       >

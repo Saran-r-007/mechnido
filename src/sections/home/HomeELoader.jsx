@@ -47,7 +47,7 @@ export default function HomeELoader() {
             <span className="mono-label">MODEL</span>
             <strong>E-LOADER</strong>
             <span className="mono-label">STATUS</span>
-            <strong>SPECIFICATION PENDING</strong>
+            <strong>COMING SOON</strong>
             <span className="mono-label">COLOUR VARIANTS</span>
             <strong>05</strong>
           </div>

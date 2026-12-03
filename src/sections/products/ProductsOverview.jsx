@@ -62,7 +62,7 @@ export default function ProductsOverview() {
             </div>
             <div>
               <span className="mono-label">PRODUCT STATUS</span>
-              <strong>Specification pending</strong>
+              <strong>Coming soon</strong>
             </div>
             <p>{product.disclaimer}</p>
           </div>

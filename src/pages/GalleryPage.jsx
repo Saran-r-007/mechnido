@@ -3,7 +3,6 @@ import Button from "../components/Button";
 import GalleryGrid from "../components/GalleryGrid";
 import TechnicalCatalogue from "../sections/products/TechnicalCatalogue";
 import SectionHeading from "../components/SectionHeading";
-import VideoGallery from "../components/VideoGallery";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useModal } from "../context/ModalContext";
 import { asset } from "../utils/asset";
@@ -77,21 +76,6 @@ export default function GalleryPage() {
       </section>
 
       <TechnicalCatalogue />
-
-      <section className="section" id="films">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Film Room"
-            title={
-              <>
-                Cinematic <em>movement.</em>
-              </>
-            }
-            copy="AI-generated cinematic videos showcasing the E-Loader in motion across architectural studio and urban environments."
-          />
-          <VideoGallery />
-        </div>
-      </section>
     </div>
   );
 }

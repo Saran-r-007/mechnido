@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import Icon from "../../components/Icon";
 import SectionHeading from "../../components/SectionHeading";
-import { company } from "../../data/site";
 import { asset } from "../../utils/asset";
 
 const facts = [
@@ -56,13 +55,6 @@ export default function HomeIntro() {
           </div>
         </div>
 
-        <div className="home-intro__footnote" data-reveal>
-          <span className="mono-label">REGISTERED & R&D ADDRESS</span>
-          <p>{company.address}</p>
-          <a href={company.mapsUrl} target="_blank" rel="noreferrer">
-            View on map <Icon name="arrowUpRight" size={14} />
-          </a>
-        </div>
       </div>
     </section>
   );
